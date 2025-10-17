@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc mừng ngày Phụ nữ Việt Nam 20/10</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #fff;
+            transition: background 1.5s ease;
+        }
+
+        .gift-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+
+        .gift-container:hover {
+            transform: scale(1.05);
+        }
+
+        .gift-box {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, #ff6b6b, #ffa8a8);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            transition: all 0.8s ease;
+        }
+
+        .gift-box:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: linear-gradient(45deg, #ff8e8e, #ffcccc);
+        }
+
+        .gift-box:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 100%;
+            background: linear-gradient(45deg, #ff8e8e, #ffcccc);
+        }
+
+        .gift-lid {
+            position: absolute;
+            top: -10px;
+            width: 220px;
+            height: 40px;
+            background: linear-gradient(45deg, #ff5252, #ff7b7b);
+            border-radius: 10px 10px 0 0;
+            transition: transform 1s ease;
+            transform-origin: bottom;
+        }
+
+        .date-text {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #fff, #ffd8d8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+            z-index: 10;
+            transition: all 0.5s ease;
+        }
+
+        .instruction {
+            margin-top: 2rem;
+            font-size: 1.2rem;
+            opacity: 0.8;
+            animation: pulse 2s infinite;
+        }
+
+        .bouquet-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 20;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 2rem;
+            z-index: 10;
+        }
+
+        .title h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ff6b6b, #ffa8a8, #ffd8d8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(255, 107, 107, 0.3);
+        }
+
+        .title p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            line-height: 1.6;
+            color: #e2e2e2;
+        }
+
+        .bouquet {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .vase {
+            position: absolute;
+            bottom: 0;
+            width: 120px;
+            height: 100px;
+            background: linear-gradient(45deg, #6a11cb 0%, #2575fc 100%);
+            border-radius: 10px 10px 5px 5px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            z-index: 1;
+        }
+
+        .vase:before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            right: 10px;
+            height: 20px;
+            background: linear-gradient(45deg, #8a2be2, #4b6cb7);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .flower {
+            position: absolute;
+            bottom: 100px;
+            z-index: 2;
+            opacity: 0;
+        }
+
+        .stem {
+            position: absolute;
+            bottom: 0;
+            width: 6px;
+            background: linear-gradient(to top, #2ecc71, #27ae60);
+            border-radius: 3px;
+        }
+
+        .flower-1 {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .flower-1 .stem {
+            height: 180px;
+            transform-origin: bottom;
+        }
+
+        .flower-1 .blossom {
+            position: absolute;
+            bottom: 180px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: 0 0 20px rgba(255, 154, 158, 0.5);
+        }
+
+        .flower-1 .petal {
+            position: absolute;
+            width: 30px;
+            height: 40px;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            border-radius: 50%;
+            transform-origin: bottom center;
+            opacity: 0;
+        }
+
+        .petal-1 { transform: rotate(0deg); }
+        .petal-2 { transform: rotate(45deg); }
+        .petal-3 { transform: rotate(90deg); }
+        .petal-4 { transform: rotate(135deg); }
+        .petal-5 { transform: rotate(180deg); }
+        .petal-6 { transform: rotate(225deg); }
+        .petal-7 { transform: rotate(270deg); }
+        .petal-8 { transform: rotate(315deg); }
+
+        .flower-1 .blossom-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(45deg, #ffd89b, #ff9a9e);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0;
+        }
+
+        .flower-2 {
+            left: 40%;
+            transform: translateX(-50%);
+        }
+
+        .flower-2 .stem {
+            height: 150px;
+            transform-origin: bottom;
+        }
+
+        .flower-2 .blossom {
+            position: absolute;
+            bottom: 150px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #a8edea, #fed6e3);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: 0 0 15px rgba(168, 237, 234, 0.5);
+        }
+
+        .flower-2 .petal {
+            position: absolute;
+            width: 25px;
+            height: 35px;
+            background: linear-gradient(45deg, #a8edea, #fed6e3);
+            border-radius: 50%;
+            transform-origin: bottom center;
+            opacity: 0;
+        }
+
+        .flower-2 .blossom-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 15px;
+            height: 15px;
+            background: linear-gradient(45deg, #a8edea, #fed6e3);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0;
+        }
+
+        .flower-3 {
+            left: 60%;
+            transform: translateX(-50%);
+        }
+
+        .flower-3 .stem {
+            height: 160px;
+            transform-origin: bottom;
+        }
+
+        .flower-3 .blossom {
+            position: absolute;
+            bottom: 160px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(45deg, #ffecd2, #fcb69f);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: 0 0 18px rgba(252, 182, 159, 0.5);
+        }
+
+        .flower-3 .petal {
+            position: absolute;
+            width: 28px;
+            height: 38px;
+            background: linear-gradient(45deg, #ffecd2, #fcb69f);
+            border-radius: 50%;
+            transform-origin: bottom center;
+            opacity: 0;
+        }
+
+        .flower-3 .blossom-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 18px;
+            height: 18px;
+            background: linear-gradient(45deg, #ffecd2, #fcb69f);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0;
+        }
+
+        .leaves {
+            position: absolute;
+            bottom: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+
+        .leaf {
+            position: absolute;
+            width: 30px;
+            height: 15px;
+            background: linear-gradient(to right, #2ecc71, #27ae60);
+            border-radius: 50% 0 50% 0;
+            transform-origin: left center;
+            opacity: 0;
+        }
+
+        .leaf-1 {
+            bottom: 0;
+            left: 0;
+            transform: rotate(30deg);
+        }
+
+        .leaf-2 {
+            bottom: 40px;
+            left: -20px;
+            transform: rotate(-20deg);
+        }
+
+        .leaf-3 {
+            bottom: 80px;
+            left: 10px;
+            transform: rotate(10deg);
+        }
+
+        .sparkles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px #fff;
+            opacity: 0;
+        }
+
+        .message {
+            margin-top: 2rem;
+            text-align: center;
+            max-width: 600px;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .message p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff6b6b;
+            font-size: 20px;
+            opacity: 0;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.6;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes openGift {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(0);
+                opacity: 0;
+            }
+        }
+
+        @keyframes openLid {
+            0% {
+                transform: rotateX(0);
+            }
+            100% {
+                transform: rotateX(-120deg);
+            }
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes bloomFlower {
+            0% {
+                transform: translateX(-50%) scale(0);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(-50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes growStem {
+            0% {
+                height: 0;
+            }
+            100% {
+                height: var(--target-height);
+            }
+        }
+
+        @keyframes openPetal {
+            0% {
+                transform: rotate(var(--rotation)) scale(0);
+                opacity: 0;
+            }
+            100% {
+                transform: rotate(var(--rotation)) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes sparkle {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes sway {
+            0%, 100% {
+                transform: rotate(-2deg);
+            }
+            50% {
+                transform: rotate(2deg);
+            }
+        }
+
+        @keyframes showMessage {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .title h1 {
+                font-size: 2rem;
+            }
+            
+            .title p {
+                font-size: 1rem;
+            }
+            
+            .bouquet {
+                transform: scale(0.8);
+            }
+            
+            .gift-box {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .gift-lid {
+                width: 170px;
+            }
+            
+            .date-text {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="gift-container" id="giftContainer">
+        <div class="gift-box">
+            <div class="gift-lid" id="giftLid"></div>
+            <div class="date-text" id="dateText">20/10</div>
+        </div>
+        <p class="instruction">Nhấn vào hộp quà để mở</p>
+    </div>
+    
+    <div class="bouquet-container" id="bouquetContainer">
+        <div class="title">
+            <h1>Chúc Mừng Ngày Phụ Nữ Việt Nam 20/10</h1>
+            <p>Gửi đến những người phụ nữ tuyệt vời - những đóa hoa thơm ngát nhất của cuộc đời!</p>
+        </div>
+        
+        <div class="bouquet">
+            <div class="vase"></div>
+            
+            <div class="flower flower-1">
+                <div class="stem"></div>
+                <div class="blossom">
+                    <div class="petal petal-1"></div>
+                    <div class="petal petal-2"></div>
+                    <div class="petal petal-3"></div>
+                    <div class="petal petal-4"></div>
+                    <div class="petal petal-5"></div>
+                    <div class="petal petal-6"></div>
+                    <div class="petal petal-7"></div>
+                    <div class="petal petal-8"></div>
+                    <div class="blossom-center"></div>
+                </div>
+            </div>
+            
+            <div class="flower flower-2">
+                <div class="stem"></div>
+                <div class="blossom">
+                    <div class="petal petal-1"></div>
+                    <div class="petal petal-2"></div>
+                    <div class="petal petal-3"></div>
+                    <div class="petal petal-4"></div>
+                    <div class="petal petal-5"></div>
+                    <div class="petal petal-6"></div>
+                    <div class="petal petal-7"></div>
+                    <div class="petal petal-8"></div>
+                    <div class="blossom-center"></div>
+                </div>
+            </div>
+            
+            <div class="flower flower-3">
+                <div class="stem"></div>
+                <div class="blossom">
+                    <div class="petal petal-1"></div>
+                    <div class="petal petal-2"></div>
+                    <div class="petal petal-3"></div>
+                    <div class="petal petal-4"></div>
+                    <div class="petal petal-5"></div>
+                    <div class="petal petal-6"></div>
+                    <div class="petal petal-7"></div>
+                    <div class="petal petal-8"></div>
+                    <div class="blossom-center"></div>
+                </div>
+            </div>
+            
+            <div class="leaves">
+                <div class="leaf leaf-1"></div>
+                <div class="leaf leaf-2"></div>
+                <div class="leaf leaf-3"></div>
+            </div>
+        </div>
+        
+        <div class="message" id="message">
+            <p>Nhân ngày Phụ nữ Việt Nam 20/10, xin gửi lời chúc tốt đẹp nhất đến tất cả các chị em phụ nữ. Chúc các bạn luôn rạng rỡ, tự tin và tỏa sáng!</p>
+            <p>Hãy luôn là những bông hoa đẹp nhất trong vườn hoa cuộc đời!</p>
+        </div>
+        
+        <div class="sparkles" id="sparkles"></div>
+        <div class="hearts" id="hearts"></div>
+    </div>
+
+    <script>
+        // Lấy các phần tử DOM
+        const giftContainer = document.getElementById('giftContainer');
+        const giftLid = document.getElementById('giftLid');
+        const dateText = document.getElementById('dateText');
+        const bouquetContainer = document.getElementById('bouquetContainer');
+        const message = document.getElementById('message');
+        
+        // Biến để kiểm soát trạng thái
+        let isOpened = false;
+        
+        // Xử lý sự kiện nhấp vào hộp quà
+        giftContainer.addEventListener('click', openGift);
+        
+        function openGift() {
+            if (isOpened) return;
+            isOpened = true;
+            
+            // Ẩn hướng dẫn
+            document.querySelector('.instruction').style.opacity = '0';
+            
+            // Hiệu ứng mở nắp hộp quà
+            giftLid.style.animation = 'openLid 1s forwards';
+            
+            // Hiệu ứng hộp quà biến mất
+            setTimeout(() => {
+                giftContainer.style.animation = 'openGift 1s forwards';
+                
+                // Hiển thị bó hoa sau khi hộp quà biến mất
+                setTimeout(() => {
+                    giftContainer.style.display = 'none';
+                    bouquetContainer.style.display = 'flex';
+                    document.body.style.background = 'linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%)';
+                    
+                    // Kích hoạt hiệu ứng bó hoa
+                    animateBouquet();
+                }, 1000);
+            }, 1000);
+        }
+        
+        function animateBouquet() {
+            // Tạo hiệu ứng lấp lánh
+            createSparkles();
+            
+            // Tạo hiệu ứng trái tim bay
+            createHearts();
+            
+            // Hiệu ứng mọc thân cây
+            const stems = document.querySelectorAll('.stem');
+            stems.forEach((stem, index) => {
+                const targetHeight = stem.classList.contains('flower-1') ? '180px' : 
+                                   stem.classList.contains('flower-2') ? '150px' : '160px';
+                
+                stem.style.setProperty('--target-height', targetHeight);
+                stem.style.animation = `growStem 1.5s ${index * 0.3}s forwards, sway 8s ease-in-out ${2 + index * 0.3}s infinite`;
+            });
+            
+            // Hiệu ứng nở hoa
+            const flowers = document.querySelectorAll('.flower');
+            flowers.forEach((flower, index) => {
+                flower.style.animation = `bloomFlower 1.5s ${1 + index * 0.3}s forwards`;
+                
+                // Hiệu ứng cánh hoa bung nở
+                const petals = flower.querySelectorAll('.petal');
+                petals.forEach((petal, petalIndex) => {
+                    const rotation = petalIndex * 45;
+                    petal.style.setProperty('--rotation', `${rotation}deg`);
+                    petal.style.animation = `openPetal 1s ${1.8 + index * 0.3 + petalIndex * 0.05}s forwards`;
+                });
+                
+                // Hiệu ứng nhụy hoa
+                const blossomCenter = flower.querySelector('.blossom-center');
+                blossomCenter.style.animation = `fadeIn 0.5s ${2.2 + index * 0.3}s forwards`;
+            });
+            
+            // Hiệu ứng lá
+            const leaves = document.querySelectorAll('.leaf');
+            leaves.forEach((leaf, index) => {
+                leaf.style.animation = `fadeIn 0.8s ${1.5 + index * 0.2}s forwards, leaf-sway 5s ease-in-out ${2.5 + index * 0.2}s infinite`;
+            });
+            
+            // Hiệu ứng hiện thông điệp
+            message.style.animation = 'showMessage 1s 3s forwards';
+        }
+        
+        // Tạo hiệu ứng lấp lánh
+        function createSparkles() {
+            const sparklesContainer = document.getElementById('sparkles');
+            const sparkleCount = 50;
+            
+            for (let i = 0; i < sparkleCount; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                
+                // Vị trí ngẫu nhiên
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = 2 + Math.random() * 3;
+                
+                sparkle.style.left = `${left}%`;
+                sparkle.style.top = `${top}%`;
+                sparkle.style.animation = `sparkle ${duration}s ${delay}s infinite`;
+                
+                sparklesContainer.appendChild(sparkle);
+            }
+        }
+        
+        // Tạo hiệu ứng trái tim bay
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            const heartCount = 15;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '❤';
+                
+                // Vị trí ngẫu nhiên
+                const left = Math.random() * 100;
+                const delay = Math.random() * 6;
+                const duration = 4 + Math.random() * 4;
+                
+                heart.style.left = `${left}%`;
+                heart.style.animation = `float ${duration}s ${delay}s infinite`;
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+    </script>
+</body>
+</html>
